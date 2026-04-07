@@ -20,8 +20,21 @@ export interface Database {
           created_at: string;
           updated_at: string;
         };
-        Insert: Omit<Database["public"]["Tables"]["businesses"]["Row"], "id" | "created_at" | "updated_at">;
-        Update: Partial<Database["public"]["Tables"]["businesses"]["Insert"]>;
+        Insert: {
+          name: string;
+          type: string;
+          timezone: string;
+          currency: string;
+          settings: Json;
+        };
+        Update: {
+          name?: string;
+          type?: string;
+          timezone?: string;
+          currency?: string;
+          settings?: Json;
+        };
+        Relationships: [];
       };
       locations: {
         Row: {
@@ -33,8 +46,21 @@ export interface Database {
           is_active: boolean;
           created_at: string;
         };
-        Insert: Omit<Database["public"]["Tables"]["locations"]["Row"], "id" | "created_at">;
-        Update: Partial<Database["public"]["Tables"]["locations"]["Insert"]>;
+        Insert: {
+          business_id: string;
+          name: string;
+          address?: string | null;
+          phone?: string | null;
+          is_active?: boolean;
+        };
+        Update: {
+          business_id?: string;
+          name?: string;
+          address?: string | null;
+          phone?: string | null;
+          is_active?: boolean;
+        };
+        Relationships: [];
       };
       categories: {
         Row: {
@@ -45,8 +71,19 @@ export interface Database {
           sort_order: number;
           created_at: string;
         };
-        Insert: Omit<Database["public"]["Tables"]["categories"]["Row"], "id" | "created_at">;
-        Update: Partial<Database["public"]["Tables"]["categories"]["Insert"]>;
+        Insert: {
+          business_id: string;
+          name: string;
+          color?: string | null;
+          sort_order?: number;
+        };
+        Update: {
+          business_id?: string;
+          name?: string;
+          color?: string | null;
+          sort_order?: number;
+        };
+        Relationships: [];
       };
       products: {
         Row: {
@@ -60,8 +97,23 @@ export interface Database {
           created_at: string;
           updated_at: string;
         };
-        Insert: Omit<Database["public"]["Tables"]["products"]["Row"], "id" | "created_at" | "updated_at">;
-        Update: Partial<Database["public"]["Tables"]["products"]["Insert"]>;
+        Insert: {
+          business_id: string;
+          category_id?: string | null;
+          name: string;
+          description?: string | null;
+          image_url?: string | null;
+          is_active?: boolean;
+        };
+        Update: {
+          business_id?: string;
+          category_id?: string | null;
+          name?: string;
+          description?: string | null;
+          image_url?: string | null;
+          is_active?: boolean;
+        };
+        Relationships: [];
       };
       product_variants: {
         Row: {
@@ -73,8 +125,21 @@ export interface Database {
           cost: number | null;
           created_at: string;
         };
-        Insert: Omit<Database["public"]["Tables"]["product_variants"]["Row"], "id" | "created_at">;
-        Update: Partial<Database["public"]["Tables"]["product_variants"]["Insert"]>;
+        Insert: {
+          product_id: string;
+          name: string;
+          sku?: string | null;
+          price: number;
+          cost?: number | null;
+        };
+        Update: {
+          product_id?: string;
+          name?: string;
+          sku?: string | null;
+          price?: number;
+          cost?: number | null;
+        };
+        Relationships: [];
       };
       product_barcodes: {
         Row: {
@@ -83,8 +148,17 @@ export interface Database {
           barcode: string;
           type: string;
         };
-        Insert: Omit<Database["public"]["Tables"]["product_barcodes"]["Row"], "id">;
-        Update: Partial<Database["public"]["Tables"]["product_barcodes"]["Insert"]>;
+        Insert: {
+          product_variant_id: string;
+          barcode: string;
+          type: string;
+        };
+        Update: {
+          product_variant_id?: string;
+          barcode?: string;
+          type?: string;
+        };
+        Relationships: [];
       };
       modifier_groups: {
         Row: {
@@ -96,8 +170,21 @@ export interface Database {
           max_selections: number;
           created_at: string;
         };
-        Insert: Omit<Database["public"]["Tables"]["modifier_groups"]["Row"], "id" | "created_at">;
-        Update: Partial<Database["public"]["Tables"]["modifier_groups"]["Insert"]>;
+        Insert: {
+          product_id: string;
+          name: string;
+          required?: boolean;
+          min_selections?: number;
+          max_selections?: number;
+        };
+        Update: {
+          product_id?: string;
+          name?: string;
+          required?: boolean;
+          min_selections?: number;
+          max_selections?: number;
+        };
+        Relationships: [];
       };
       modifier_options: {
         Row: {
@@ -107,8 +194,19 @@ export interface Database {
           price_adjustment: number;
           sort_order: number;
         };
-        Insert: Omit<Database["public"]["Tables"]["modifier_options"]["Row"], "id">;
-        Update: Partial<Database["public"]["Tables"]["modifier_options"]["Insert"]>;
+        Insert: {
+          group_id: string;
+          name: string;
+          price_adjustment?: number;
+          sort_order?: number;
+        };
+        Update: {
+          group_id?: string;
+          name?: string;
+          price_adjustment?: number;
+          sort_order?: number;
+        };
+        Relationships: [];
       };
       transactions: {
         Row: {
@@ -122,8 +220,25 @@ export interface Database {
           status: "completed" | "refunded" | "voided";
           created_at: string;
         };
-        Insert: Omit<Database["public"]["Tables"]["transactions"]["Row"], "id" | "created_at">;
-        Update: Partial<Database["public"]["Tables"]["transactions"]["Insert"]>;
+        Insert: {
+          location_id: string;
+          staff_id?: string | null;
+          total: number;
+          tax: number;
+          discount: number;
+          payment_method: string;
+          status: "completed" | "refunded" | "voided";
+        };
+        Update: {
+          location_id?: string;
+          staff_id?: string | null;
+          total?: number;
+          tax?: number;
+          discount?: number;
+          payment_method?: string;
+          status?: "completed" | "refunded" | "voided";
+        };
+        Relationships: [];
       };
       transaction_line_items: {
         Row: {
@@ -135,8 +250,23 @@ export interface Database {
           modifiers_snapshot: Json;
           subtotal: number;
         };
-        Insert: Omit<Database["public"]["Tables"]["transaction_line_items"]["Row"], "id">;
-        Update: Partial<Database["public"]["Tables"]["transaction_line_items"]["Insert"]>;
+        Insert: {
+          transaction_id: string;
+          product_variant_id: string;
+          quantity: number;
+          unit_price: number;
+          modifiers_snapshot: Json;
+          subtotal: number;
+        };
+        Update: {
+          transaction_id?: string;
+          product_variant_id?: string;
+          quantity?: number;
+          unit_price?: number;
+          modifiers_snapshot?: Json;
+          subtotal?: number;
+        };
+        Relationships: [];
       };
       roles: {
         Row: {
@@ -146,8 +276,17 @@ export interface Database {
           permissions: Json;
           created_at: string;
         };
-        Insert: Omit<Database["public"]["Tables"]["roles"]["Row"], "id" | "created_at">;
-        Update: Partial<Database["public"]["Tables"]["roles"]["Insert"]>;
+        Insert: {
+          business_id: string;
+          name: string;
+          permissions: Json;
+        };
+        Update: {
+          business_id?: string;
+          name?: string;
+          permissions?: Json;
+        };
+        Relationships: [];
       };
       staff: {
         Row: {
@@ -159,8 +298,21 @@ export interface Database {
           is_active: boolean;
           created_at: string;
         };
-        Insert: Omit<Database["public"]["Tables"]["staff"]["Row"], "id" | "created_at">;
-        Update: Partial<Database["public"]["Tables"]["staff"]["Insert"]>;
+        Insert: {
+          business_id: string;
+          name: string;
+          pin: string;
+          role_id?: string | null;
+          is_active?: boolean;
+        };
+        Update: {
+          business_id?: string;
+          name?: string;
+          pin?: string;
+          role_id?: string | null;
+          is_active?: boolean;
+        };
+        Relationships: [];
       };
       user_business_access: {
         Row: {
@@ -170,8 +322,17 @@ export interface Database {
           role: "owner" | "manager" | "viewer";
           created_at: string;
         };
-        Insert: Omit<Database["public"]["Tables"]["user_business_access"]["Row"], "id" | "created_at">;
-        Update: Partial<Database["public"]["Tables"]["user_business_access"]["Insert"]>;
+        Insert: {
+          user_id: string;
+          business_id: string;
+          role: "owner" | "manager" | "viewer";
+        };
+        Update: {
+          user_id?: string;
+          business_id?: string;
+          role?: "owner" | "manager" | "viewer";
+        };
+        Relationships: [];
       };
       suppliers: {
         Row: {
@@ -183,8 +344,21 @@ export interface Database {
           phone: string | null;
           created_at: string;
         };
-        Insert: Omit<Database["public"]["Tables"]["suppliers"]["Row"], "id" | "created_at">;
-        Update: Partial<Database["public"]["Tables"]["suppliers"]["Insert"]>;
+        Insert: {
+          business_id: string;
+          name: string;
+          contact_name?: string | null;
+          email?: string | null;
+          phone?: string | null;
+        };
+        Update: {
+          business_id?: string;
+          name?: string;
+          contact_name?: string | null;
+          email?: string | null;
+          phone?: string | null;
+        };
+        Relationships: [];
       };
       inventory_items: {
         Row: {
@@ -198,8 +372,23 @@ export interface Database {
           created_at: string;
           updated_at: string;
         };
-        Insert: Omit<Database["public"]["Tables"]["inventory_items"]["Row"], "id" | "created_at" | "updated_at">;
-        Update: Partial<Database["public"]["Tables"]["inventory_items"]["Insert"]>;
+        Insert: {
+          business_id: string;
+          name: string;
+          unit: string;
+          current_stock?: number;
+          reorder_point?: number;
+          supplier_id?: string | null;
+        };
+        Update: {
+          business_id?: string;
+          name?: string;
+          unit?: string;
+          current_stock?: number;
+          reorder_point?: number;
+          supplier_id?: string | null;
+        };
+        Relationships: [];
       };
       product_recipes: {
         Row: {
@@ -207,8 +396,17 @@ export interface Database {
           inventory_item_id: string;
           quantity_used: number;
         };
-        Insert: Database["public"]["Tables"]["product_recipes"]["Row"];
-        Update: Partial<Database["public"]["Tables"]["product_recipes"]["Row"]>;
+        Insert: {
+          product_variant_id: string;
+          inventory_item_id: string;
+          quantity_used: number;
+        };
+        Update: {
+          product_variant_id?: string;
+          inventory_item_id?: string;
+          quantity_used?: number;
+        };
+        Relationships: [];
       };
       reorder_rules: {
         Row: {
@@ -218,8 +416,19 @@ export interface Database {
           reorder_qty: number;
           auto_order: boolean;
         };
-        Insert: Omit<Database["public"]["Tables"]["reorder_rules"]["Row"], "id">;
-        Update: Partial<Database["public"]["Tables"]["reorder_rules"]["Insert"]>;
+        Insert: {
+          inventory_item_id: string;
+          min_stock: number;
+          reorder_qty: number;
+          auto_order?: boolean;
+        };
+        Update: {
+          inventory_item_id?: string;
+          min_stock?: number;
+          reorder_qty?: number;
+          auto_order?: boolean;
+        };
+        Relationships: [];
       };
       purchase_orders: {
         Row: {
@@ -230,8 +439,17 @@ export interface Database {
           created_at: string;
           updated_at: string;
         };
-        Insert: Omit<Database["public"]["Tables"]["purchase_orders"]["Row"], "id" | "created_at" | "updated_at">;
-        Update: Partial<Database["public"]["Tables"]["purchase_orders"]["Insert"]>;
+        Insert: {
+          supplier_id: string;
+          status?: "draft" | "sent" | "received";
+          total: number;
+        };
+        Update: {
+          supplier_id?: string;
+          status?: "draft" | "sent" | "received";
+          total?: number;
+        };
+        Relationships: [];
       };
       purchase_order_items: {
         Row: {
@@ -241,13 +459,25 @@ export interface Database {
           quantity: number;
           unit_cost: number;
         };
-        Insert: Omit<Database["public"]["Tables"]["purchase_order_items"]["Row"], "id">;
-        Update: Partial<Database["public"]["Tables"]["purchase_order_items"]["Insert"]>;
+        Insert: {
+          purchase_order_id: string;
+          inventory_item_id: string;
+          quantity: number;
+          unit_cost: number;
+        };
+        Update: {
+          purchase_order_id?: string;
+          inventory_item_id?: string;
+          quantity?: number;
+          unit_cost?: number;
+        };
+        Relationships: [];
       };
     };
     Views: Record<string, never>;
     Functions: Record<string, never>;
     Enums: Record<string, never>;
+    CompositeTypes: Record<string, never>;
   };
 }
 

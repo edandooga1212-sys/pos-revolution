@@ -17,16 +17,21 @@ export default async function DashboardLayout({ children }: { children: React.Re
     process.env.SUPABASE_SERVICE_ROLE_KEY!
   );
 
-  const { data: access } = await admin
+  const { data: accessRaw } = await admin
     .from("user_business_access")
     .select("business_id, businesses(name)")
     .eq("user_id", user.id)
     .limit(1)
     .single();
 
+  const access = accessRaw as {
+    business_id: string;
+    businesses: { name: string } | null;
+  } | null;
+
   if (!access) redirect("/onboarding");
 
-  const businessName = (access.businesses as { name: string } | null)?.name ?? "My Business";
+  const businessName = access.businesses?.name ?? "My Business";
 
   return (
     <div className="flex min-h-screen bg-gray-50">
