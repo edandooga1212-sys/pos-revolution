@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find \"/c/Users/Edan/OneDrive/Desktop/pos-revolution/src/app/\\(auth\\)\" -type f -name \"*.tsx\" -o -name \"*.ts\")",
+      "mcp__Claude_Preview__preview_start",
+      "mcp__playwright__browser_navigate",
+      "Bash(supabase --version)"
+    ]
+  }
+}
